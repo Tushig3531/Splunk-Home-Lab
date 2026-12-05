@@ -1,0 +1,5 @@
+```HL03 New User or Account Change | MITRE T1136, T1098 | every 5 min, last 5 min, trigger if results > 0```
+((index=pi_linux sourcetype=linux_secure "new user") OR (index=pi_linux sourcetype=linux_audit key="identity") OR (index=macos sourcetype=macos:unified (sysadminctl OR dscl OR dseditgroup)))
+| rex "new user: name=(?<new_user>[^,\s]+)"
+| eval device=if(index=="macos","Mac","Pi"), detail=coalesce("new user: ".new_user, substr(_raw,1,200))
+| table _time device sourcetype detail

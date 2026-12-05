@@ -1,4 +1,4 @@
-```Device Hitting Blocked Domains a Lot | MITRE T1071.004 | hourly, last 60 min```
+```Device Hitting Blocked Domains a Lot | MITRE T1071.004 | weekly (Monday 6 AM), last 7 days, trigger if results > 0```
 index=dns sourcetype=pihole ("query[" OR "gravity blocked")
 | reverse
 | rex "query\[[^\]]+\]\s+(?<domain>\S+)\s+from\s+(?<device>\S+)"

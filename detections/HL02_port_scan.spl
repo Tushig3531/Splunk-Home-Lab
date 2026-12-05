@@ -1,0 +1,4 @@
+```HL02 Port Scan Against Pi | MITRE T1046 | every 5 min, last 5 min, trigger if results > 0, throttle 1h```
+index=pi_linux source="/var/log/ufw.log" "UFW BLOCK" NOT DST="224.*" NOT DST="239.*" NOT DST="ff02*" NOT DST="255.255.255.255" NOT DST="*.255"
+| stats dc(DPT) as distinct_ports values(DPT) as ports count by SRC
+| where distinct_ports >= 10

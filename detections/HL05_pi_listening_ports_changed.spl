@@ -1,0 +1,8 @@
+```HL05 Pi Listening Ports Changed | MITRE T1571 | every 10 min, last 15 min, trigger if results > 0, throttle 1h```
+index=pi_linux sourcetype=openPorts
+| bin _time span=1m
+| stats values(_raw) as lines by _time
+| sort - _time | head 2
+| eval snapshot=mvjoin(mvsort(lines),"|")
+| stats dc(snapshot) as distinct_snapshots count as snapshots values(snapshot) as port_lists
+| where snapshots == 2 AND distinct_snapshots > 1

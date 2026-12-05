@@ -1,0 +1,6 @@
+```HL06 SSH Login at Unusual Hours | MITRE T1078 | every 15 min, last 15 min, trigger if results > 0```
+index=pi_linux sourcetype=linux_secure "Accepted "
+| rex "Accepted (?<auth_method>\S+) for (?<ssh_user>\S+) from (?<ssh_src>\S+)"
+| eval hour=tonumber(strftime(_time,"%H"))
+| where hour < 6
+| table _time ssh_user ssh_src auth_method

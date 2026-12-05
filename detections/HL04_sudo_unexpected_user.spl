@@ -1,0 +1,6 @@
+```HL04 Sudo by Unexpected User | MITRE T1548.003 | every 5 min, last 5 min, trigger if results > 0```
+```Edit the NOT list to match your own admin accounts```
+((index=pi_linux sourcetype=linux_secure) OR (index=macos sourcetype=macos:unified)) "COMMAND="
+| rex "(?<sudo_user>[^\s:\[]+)\s*:\s*(?:TTY=[^;]*;\s*)?PWD=[^;]*;\s*USER=(?<run_as>[^;\s]+)\s*;\s*COMMAND=(?<command>.+)$"
+| search NOT sudo_user IN ("erdetu01","tushigerdenebulgan","tushig3531")
+| table _time host sudo_user run_as command

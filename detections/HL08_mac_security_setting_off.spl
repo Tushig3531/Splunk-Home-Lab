@@ -1,0 +1,6 @@
+```HL08 Mac Security Setting Turned Off | MITRE T1562.001 | hourly at :07, last 2 hours, trigger if results > 0, throttle 24h```
+index=macos sourcetype=macos:posture
+| head 1
+| eval FileVault=if(like(filevault,"%On%"),"ON","OFF"), Firewall=if(like(firewall,"%enabled%"),"ON","OFF"), Gatekeeper=if(like(gatekeeper,"%enabled%"),"ON","OFF"), SIP=if(like(sip,"%enabled%"),"ON","OFF")
+| where FileVault=="OFF" OR Firewall=="OFF" OR Gatekeeper=="OFF" OR SIP=="OFF"
+| table _time FileVault Firewall Gatekeeper SIP

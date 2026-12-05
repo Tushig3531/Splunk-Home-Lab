@@ -1,0 +1,3 @@
+```HL10 Changes to Sensitive Files on Pi | MITRE T1548, T1098, T1053.003 | every 5 min, last 5 min, trigger if results > 0```
+index=pi_linux sourcetype=linux_audit type=SYSCALL key IN ("sudoers","sshd_config","cron")
+| table _time key comm exe auid uid

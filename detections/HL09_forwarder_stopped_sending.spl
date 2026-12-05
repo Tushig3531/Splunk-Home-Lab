@@ -1,0 +1,6 @@
+```HL09 Forwarder Stopped Sending | Health check, no ATT&CK technique | every 15 min, last 24 hours, trigger if results > 0, throttle 2h```
+```Known gap: a source silent for more than 24 hours drops out of the time range and stops alerting```
+| tstats latest(_time) as last_seen where (index=pi_linux OR index=macos OR index=dns) by host index
+| eval minutes_silent=round((now()-last_seen)/60)
+| where minutes_silent > 15
+| convert ctime(last_seen)

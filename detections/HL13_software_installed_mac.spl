@@ -1,4 +1,4 @@
-```Software Installed on Mac | MITRE T1072 | every 15 min, last 15 min```
+```Software Installed on Mac | MITRE T1072 | weekly (Monday 6 AM), last 7 days, trigger if results > 0```
 index=macos source="/var/log/install.log" "Installed \""
 | rex "Installed \"(?<software>[^\"]+)\""
 | stats latest(_time) as time by software

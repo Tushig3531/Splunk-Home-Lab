@@ -1,0 +1,6 @@
+```HL01 SSH Brute Force on Pi | MITRE T1110 | every 5 min, last 5 min, trigger if results > 0, throttle 1h```
+index=pi_linux sourcetype=linux_secure "Failed password"
+| rex "Failed password for (?:invalid user )?(?<ssh_user>\S+) from (?<ssh_src>\S+)"
+| stats count min(_time) as first_try max(_time) as last_try values(ssh_user) as users_tried by ssh_src
+| where count >= 5
+| convert ctime(first_try) ctime(last_try)

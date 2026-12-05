@@ -1,0 +1,7 @@
+```HL07 New Mac Startup Item | MITRE T1543.001, T1543.004 | every 15 min, last 7 days, trigger if results > 0, throttle 24h```
+index=macos sourcetype=macos:launchitems
+| rex max_match=0 "launch_item=\"(?<launch_item>[^\"]+)\""
+| mvexpand launch_item
+| stats min(_time) as first_seen by launch_item
+| where first_seen >= relative_time(now(),"-15m")
+| convert ctime(first_seen)
